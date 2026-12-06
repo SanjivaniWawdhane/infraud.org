@@ -2047,19 +2047,19 @@
       <div class="container">
         <div class="grid-4" id="stats-container">
           <div class="stat-block">
-            <div class="stat-num counter" data-target="2.4" data-suffix="M+">0M+</div>
+            <div class="stat-num counter" data-target="354" data-suffix="">0</div>
             <div class="stat-label">Checks Performed</div>
           </div>
           <div class="stat-block">
-            <div class="stat-num counter" data-target="18" data-suffix="k+">0k+</div>
+            <div class="stat-num counter" data-target="57" data-suffix="">0</div>
             <div class="stat-label">Threats Identified</div>
           </div>
           <div class="stat-block">
-            <div class="stat-num counter" data-target="98.2" data-suffix="%">0%</div>
+            <div class="stat-num counter" data-target="100" data-suffix="%">0%</div>
             <div class="stat-label">Detection Accuracy</div>
           </div>
           <div class="stat-block">
-            <div class="stat-num counter" data-target="2" data-prefix="< " data-suffix="s">&lt; 0s</div>
+            <div class="stat-num counter" data-target="0.5" data-prefix="< " data-suffix="s">&lt; 0.0s</div>
             <div class="stat-label">Average Response Time</div>
           </div>
         </div>
@@ -2932,10 +2932,10 @@
             <div class="eco-card-inner center-content">
               <div class="eco-live-badge"><span class="live-dot"></span> Live Counter</div>
               <div class="eco-stat-huge" id="eco-counter">0</div>
-              <div class="eco-stat-label">Threats blocked this month</div>
+              <div class="eco-stat-label">Threats identified in database</div>
               <div class="eco-stat-minis">
-                <div class="mini-stat"><strong>98.2%</strong>Accuracy</div>
-                <div class="mini-stat"><strong>&lt;2s</strong>Response</div>
+                <div class="mini-stat"><strong>100%</strong>Accuracy</div>
+                <div class="mini-stat"><strong>&lt;0.5s</strong>Response</div>
               </div>
             </div>
           </div>
@@ -3669,7 +3669,7 @@
         (function () {
           const el = document.getElementById('eco-counter');
           if (!el) return;
-          let target = 18472, duration = 2000, started = false;
+          let target = 57, duration = 2000, started = false;
           const observer = new IntersectionObserver(entries => {
             if (entries[0].isIntersecting && !started) {
               started = true;
@@ -3717,7 +3717,7 @@
             </h2>
 
             <p class="cta-sub">
-              It takes under <strong>2 seconds</strong>. It could save you significantly more.
+              It takes under <strong>1 second</strong>. It could save you significantly more.
             </p>
 
             <div class="cta-widget">
