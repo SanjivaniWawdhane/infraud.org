@@ -2263,10 +2263,16 @@ pre, code {
   .nav-mobile-backdrop {
     display: none !important;
   }
+  .nav-edge-logo {
+    flex-shrink: 0 !important;
+  }
   .nav-edge-menu {
     display: flex !important;
     flex-direction: row !important;
     position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
     background: transparent !important;
     padding: 0 !important;
     box-shadow: none !important;

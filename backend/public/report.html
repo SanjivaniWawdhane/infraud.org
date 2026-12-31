@@ -11,32 +11,32 @@
     <style>
         .page-header { padding: 160px 0 64px; text-align: center; position: relative; z-index: 5; }
         .page-title { font-size: 3rem; margin-bottom: 16px; }
-        .page-subtitle { color: var(--text-muted); font-size: 1.125rem; max-width: 600px; margin: 0 auto; }
+        .page-subtitle { color: var(--ink-500, #4B5570); font-size: 1.125rem; max-width: 600px; margin: 0 auto; }
         
         .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 24px; position: relative; z-index: 5; }
-        .auth-card { background: #FFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 48px; width: 100%; max-width: 440px; box-shadow: var(--shadow-lg); z-index: 10; }
+        .auth-card { background: #FFF; border: 1px solid #CBD5E1; border-radius: var(--radius-lg); padding: 48px; width: 100%; max-width: 440px; box-shadow: var(--shadow-lg); z-index: 10; }
         .auth-card h2 { text-align: center; margin-bottom: 32px; font-size: 1.75rem; }
         .form-group { margin-bottom: 24px; }
-        .form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
-        .form-input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s; outline: none; }
-        .form-input:focus { border-color: var(--brand-secondary); box-shadow: 0 0 0 4px rgba(59,152,255,0.1); }
+        .form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 8px; color: var(--ink-900, #0A0F1E); }
+        .form-input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s; outline: none; }
+        .form-input:focus { border-color: var(--blue-500, #3B7BFF); box-shadow: 0 0 0 4px rgba(59,152,255,0.1); }
         .auth-btn { width: 100%; height: 48px; font-size: 1rem; margin-top: 8px; }
-        .auth-links { text-align: center; margin-top: 24px; font-size: 0.875rem; color: var(--text-muted); }
-        .auth-links a { color: var(--brand-primary); font-weight: 600; }
+        .auth-links { text-align: center; margin-top: 24px; font-size: 0.875rem; color: var(--ink-500, #4B5570); }
+        .auth-links a { color: var(--blue-600, #2563EB); font-weight: 600; }
         
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 32px; background: #FFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 32px; background: #FFF; border: 1px solid #CBD5E1; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
         .data-table th, .data-table td { padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border-light); }
-        .data-table th { background: var(--bg-element); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+        .data-table th { background: var(--bg-element); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--ink-500, #4B5570); letter-spacing: 0.05em; }
         .data-table tr:last-child td { border-bottom: none; }
         .data-table tr:hover td { background: var(--bg-body); }
         .font-mono { font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; }
         
         .dashboard-grid { display: grid; grid-template-columns: 250px 1fr; gap: 32px; padding: 120px 0 64px; }
         .sidebar-nav { display: flex; flex-direction: column; gap: 8px; }
-        .sidebar-link { padding: 12px 16px; border-radius: var(--radius-md); font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
-        .sidebar-link:hover, .sidebar-link.active { background: var(--bg-element); color: var(--text-main); }
+        .sidebar-link { padding: 12px 16px; border-radius: var(--radius-md); font-weight: 500; color: var(--ink-500, #4B5570); transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-link.active { background: var(--bg-element); color: var(--ink-900, #0A0F1E); }
         
-        .result-card { background: #FFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-md); margin-top: 32px; }
+        .result-card { background: #FFF; border: 1px solid #CBD5E1; border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-md); margin-top: 32px; }
         .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border-light); }
         .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
     </style>
@@ -457,7 +457,7 @@
         <div class="auth-container">
             <div class="auth-card" style="max-width: 600px;">
                 <h2>Report a Threat</h2>
-                <p style="text-align: center; color: var(--text-muted); margin-bottom: 32px;">Help the community by submitting a suspicious asset.</p>
+                <p style="text-align: center; color: var(--ink-500, #4B5570); margin-bottom: 32px;">Help the community by submitting a suspicious asset.</p>
                 
                 <div style="display: flex; gap: 8px; margin-bottom: 32px;">
                     <div class="progress-bar-step" id="pb-1" style="flex: 1; height: 4px; background: var(--blue-600); border-radius: 2px; transition: 0.3s;"></div>
