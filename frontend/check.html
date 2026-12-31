@@ -1134,7 +1134,7 @@
               <div class="tool-panel-header">
                 <span class="tool-badge-pill tool-badge-message">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  NLP Phishing & Coercion Detector
+                  SMS & Message Scam Checker
                 </span>
                 <span id="msg-char-counter" class="t-small" style="color: var(--ink-400); font-family: var(--mono);">0 chars</span>
               </div>
@@ -1147,8 +1147,8 @@
                     <span class="tool-chat-dot" style="background: #F59E0B;"></span>
                     <span class="tool-chat-dot" style="background: #10B981;"></span>
                   </div>
-                  <span style="font-size: 0.75rem; font-weight: 700; color: var(--ink-500);">Incoming SMS / WhatsApp Payload</span>
-                  <span style="font-family: var(--mono); font-size: 0.6875rem; color: #D97706; font-weight: 700;">NLP PARSER</span>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: var(--ink-500); white-space: nowrap;">SMS / WhatsApp Message</span>
+                  <span style="font-family: var(--mono); font-size: 0.6875rem; color: #D97706; font-weight: 700; white-space: nowrap;">SCAM CHECK</span>
                 </div>
                 <textarea id="input-message" class="tool-chat-textarea" placeholder="Paste suspicious SMS, WhatsApp message, KYC alert, or job offer here..." oninput="updateMessageCount(this)"></textarea>
               </div>
@@ -1157,15 +1157,15 @@
                 <div style="display: flex; gap: 8px;">
                   <button type="button" class="btn btn-neutral" style="height: 38px; padding: 0 12px; font-size: 0.8125rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;" onclick="pasteMessageClipboard()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                    Paste Clipboard
+                    Paste Message
                   </button>
                   <button type="button" class="btn btn-neutral" style="height: 38px; padding: 0 10px; font-size: 0.8125rem; border-radius: 8px;" onclick="clearMessageInput()">
                     Clear
                   </button>
                 </div>
-                <button class="btn-tool-cta btn-tool-message" style="height: 42px; padding: 0 22px; border-radius: 8px;" onclick="analyzeTool('message')">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  Decode Threat NLP
+                <button class="btn-tool-cta btn-tool-message" onclick="analyzeTool('message')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Check Message
                 </button>
               </div>
 
