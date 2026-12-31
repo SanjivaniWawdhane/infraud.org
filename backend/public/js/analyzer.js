@@ -2529,7 +2529,7 @@ function renderUrlView(data, theme, riskScore, signals, recommendations, target)
             <span class="preview-gbtn">I'm Feeling Lucky</span>
           </div>
           <div class="preview-google-languages">
-            Google offered in: हिन्दी বাংলা తెలుగు मराठी தமிழ் ગુજરાती
+            Google offered in: English
           </div>
         </div>
       `;
