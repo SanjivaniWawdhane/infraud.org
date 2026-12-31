@@ -6,53 +6,103 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // Initialize Supabase Client
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Utility to show messages/errors using a nice animated popup
+// Utility to show messages/errors using a clearly visible centered popup below navbar
+let _authPopupHideTimer = null;
 function showMessage(msg, isError = false) {
     console[isError ? 'error' : 'log'](msg);
-    
+
     let popup = document.getElementById('auth-popup-message');
     if (!popup) {
         popup = document.createElement('div');
         popup.id = 'auth-popup-message';
+        popup.setAttribute('role', 'alert');
+        popup.setAttribute('aria-live', 'assertive');
         document.body.appendChild(popup);
-        
+    }
+
+    if (!document.getElementById('auth-popup-styles')) {
         const style = document.createElement('style');
-        style.innerHTML = `
+        style.id = 'auth-popup-styles';
+        style.textContent = `
             #auth-popup-message {
-                position: fixed;
-                top: 24px;
-                right: 24px;
-                padding: 16px 24px;
-                border-radius: 8px;
-                color: #fff;
-                font-weight: 500;
-                font-size: 0.9375rem;
-                z-index: 9999;
-                transform: translateX(120%);
-                transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                max-width: 400px;
-                font-family: 'Inter', sans-serif;
+                position: fixed !important;
+                top: 88px !important;
+                left: 50% !important;
+                right: auto !important;
+                transform: translate(-50%, -18px) scale(0.96) !important;
+                padding: 14px 22px !important;
+                border-radius: 12px !important;
+                color: #FFFFFF !important;
+                font-weight: 600 !important;
+                font-size: 0.9375rem !important;
+                line-height: 1.4 !important;
+                z-index: 2147483647 !important;
+                opacity: 0 !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0.25s ease !important;
+                box-shadow: 0 20px 44px -8px rgba(10, 15, 30, 0.28), 0 6px 16px -4px rgba(10, 15, 30, 0.14) !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
+                max-width: calc(100vw - 32px) !important;
+                width: max-content !important;
+                box-sizing: border-box !important;
+                font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
             }
-            #auth-popup-message.show { transform: translateX(0); }
-            #auth-popup-message.success { background: #10B981; border: 1px solid #059669; }
-            #auth-popup-message.error { background: #EF4444; border: 1px solid #DC2626; }
+            #auth-popup-message.show {
+                transform: translate(-50%, 0) scale(1) !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+            }
+            #auth-popup-message.success {
+                background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+                border: 1px solid #047857 !important;
+            }
+            #auth-popup-message.error {
+                background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+                border: 1px solid #B91C1C !important;
+            }
+            #auth-popup-message svg {
+                flex-shrink: 0 !important;
+            }
+            @media (max-width: 640px) {
+                #auth-popup-message {
+                    top: 72px !important;
+                    width: calc(100% - 32px) !important;
+                    max-width: 400px !important;
+                    padding: 13px 16px !important;
+                    font-size: 0.875rem !important;
+                }
+            }
         `;
         document.head.appendChild(style);
     }
-    
+
+    if (_authPopupHideTimer) {
+        clearTimeout(_authPopupHideTimer);
+        _authPopupHideTimer = null;
+    }
+
     popup.className = isError ? 'error' : 'success';
-    const icon = isError 
-        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
-        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
-        
-    popup.innerHTML = icon + '<span>' + msg + '</span>';
-    
-    setTimeout(() => popup.classList.add('show'), 10);
-    setTimeout(() => popup.classList.remove('show'), 3500);
+    const icon = isError
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+
+    popup.innerHTML = icon + '<span>' + String(msg || '') + '</span>';
+
+    // Force style recalculation so the entrance animation always runs cleanly
+    void popup.offsetWidth;
+    requestAnimationFrame(() => {
+        popup.classList.add('show');
+    });
+
+    _authPopupHideTimer = setTimeout(() => {
+        popup.classList.remove('show');
+        _authPopupHideTimer = null;
+    }, 3500);
 }
 
 // 1. Sign Up with Email and Password
